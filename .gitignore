@@ -24,3 +24,6 @@ wheels/
 
 # macOS
 .DS_Store
+
+# Jupyter backups
+.ipynb_checkpoints/
