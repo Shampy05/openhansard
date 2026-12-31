@@ -8,8 +8,10 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.170.0",
     "httpx2>=2.18.3",
+    "psycopg[binary,pool]>=3.3.11",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
 ]
@@ -25,6 +27,7 @@ build-backend = "uv_build"
 dev = [
     "jupyterlab>=4.7.0",
     "mypy>=2.5.0",
+    "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
 
@@ -39,3 +42,10 @@ select = ["E", "F", "I", "UP", "B"]
 files = ["$MYPY_CONFIG_FILE_DIR/src"]
 strict = true
 plugins = ["pydantic.mypy"]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers"]
